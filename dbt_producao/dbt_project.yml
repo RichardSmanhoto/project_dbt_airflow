@@ -1,0 +1,38 @@
+name: 'dbt_producao'
+version: '1.0.0'
+
+profile: 'dbt_producao'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_producao:
+    
+    staging:
+      schema: stg
+      materialized: table
+      tags: ['staging']
+    
+    intermediate:
+      schema: int
+      materialized: ephemeral
+      tags: ['intermediate']
+
+    marts:
+      schema: marts
+      materialized: table
+      tags: ['marts']
+
+seeds:
+  dbt_producao:
+    schema: raw
+    tags: ['seeds']
